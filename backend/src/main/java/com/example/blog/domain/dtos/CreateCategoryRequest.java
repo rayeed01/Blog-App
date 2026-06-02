@@ -1,4 +1,4 @@
-package com.example.blog.domain;
+package com.example.blog.domain.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

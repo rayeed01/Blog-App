@@ -29,11 +29,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String token = extractToken(request);
             if (token != null) {
                 UserDetails userDetails = authenticationService.validateToken(token);
-
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails,
                         null,
                         userDetails.getAuthorities());
-
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
                 //semi-optional?
@@ -41,7 +39,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     request.setAttribute("userId", ((BlogUserDetails) userDetails).getId());
                 }
             }
-
         } catch (Exception e) {
             // Don't throw exception, just don't authenticate the user
             log.warn("Received invalid auth token");

@@ -1,6 +1,6 @@
 package com.example.blog.controllers;
 
-import com.example.blog.domain.CreateCategoryRequest;
+import com.example.blog.domain.dtos.CreateCategoryRequest;
 import com.example.blog.domain.dtos.CategoryDto;
 import com.example.blog.domain.entity.Category;
 import com.example.blog.mapper.CategoryMapper;

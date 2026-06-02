@@ -1,6 +1,6 @@
 package com.example.blog.mapper.impl;
 
-import com.example.blog.domain.CreateCategoryRequest;
+import com.example.blog.domain.dtos.CreateCategoryRequest;
 import com.example.blog.domain.entity.PostStatus;
 import com.example.blog.domain.dtos.CategoryDto;
 import com.example.blog.domain.entity.Category;
