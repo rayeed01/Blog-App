@@ -23,7 +23,7 @@ public class Post {
     private UUID id;
 
     @Column(nullable = false)
-    private String name;
+    private String title;
 
     @Column(nullable = false,columnDefinition = "TEXT")
     private String content;

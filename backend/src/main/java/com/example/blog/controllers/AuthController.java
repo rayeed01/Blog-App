@@ -20,8 +20,8 @@ public class AuthController {
     @PostMapping
     public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest loginRequest){
         UserDetails userDetails =  authenticationService.authenticate(
-                loginRequest.getEmail(),
-                loginRequest.getPassword());
+                loginRequest.email(),
+                loginRequest.password());
 
         String tokenValue = authenticationService.generateToken(userDetails);
         AuthResponse authResponse = AuthResponse.builder()

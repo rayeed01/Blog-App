@@ -5,5 +5,5 @@ import lombok.Builder;
 import java.util.UUID;
 
 @Builder
-public record TagResponse (UUID id, String name, int postCount){
+public record TagDto(UUID id, String name, int postCount){
 }

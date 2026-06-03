@@ -1,16 +1,9 @@
 package com.example.blog.domain.dtos;
 
-import lombok.AllArgsConstructor;
+
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
 @Builder
-public class LoginRequest {
+public record LoginRequest (String email,String password){
 
-    private String email;
-    private String password;
 }
