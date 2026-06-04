@@ -13,4 +13,5 @@ public interface TagService {
     List<Tag> createTags(@NotEmpty @Size Set<String> tagNames);
     void deleteTag(UUID id);
     Tag getTagById(UUID id);
+    List<Tag> getTagByIds(Set<UUID> ids);
 }

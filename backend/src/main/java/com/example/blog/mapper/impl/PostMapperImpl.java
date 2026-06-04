@@ -1,8 +1,8 @@
 package com.example.blog.mapper.impl;
 
-import com.example.blog.domain.dtos.AuthorDto;
-import com.example.blog.domain.dtos.PostDto;
-import com.example.blog.domain.dtos.TagDto;
+import com.example.blog.domain.CreatePostRequest;
+import com.example.blog.domain.UpdatePostRequest;
+import com.example.blog.domain.dtos.*;
 import com.example.blog.domain.entity.Post;
 import com.example.blog.domain.entity.PostStatus;
 import com.example.blog.domain.entity.Tag;
@@ -35,6 +35,29 @@ public class PostMapperImpl implements PostMapper {
                 .createdAt(post.getCreatedAt())
                 .updatedAt(post.getUpdatedAt())
                 .status(post.getStatus())
+                .build();
+    }
+
+    @Override
+    public CreatePostRequest toCreatePostRequest(CreatePostRequestDto createPostRequestDto) {
+        return CreatePostRequest.builder()
+                .title(createPostRequestDto.title())
+                .content(createPostRequestDto.content())
+                .categoryId(createPostRequestDto.categoryId())
+                .tagIds(createPostRequestDto.tagIds())
+                .status(createPostRequestDto.status())
+                .build();
+    }
+
+    @Override
+    public UpdatePostRequest toUpdatePostRequest(UpdatePostRequestDto updatePostRequestDto) {
+        return UpdatePostRequest.builder()
+                .id(updatePostRequestDto.id())
+                .title(updatePostRequestDto.title())
+                .content(updatePostRequestDto.content())
+                .categoryId(updatePostRequestDto.categoryId())
+                .tagIds(updatePostRequestDto.tagIds())
+                .status(updatePostRequestDto.status())
                 .build();
     }
 

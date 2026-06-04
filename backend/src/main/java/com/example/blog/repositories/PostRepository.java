@@ -1,9 +1,6 @@
 package com.example.blog.repositories;
 
-import com.example.blog.domain.entity.Category;
-import com.example.blog.domain.entity.Post;
-import com.example.blog.domain.entity.PostStatus;
-import com.example.blog.domain.entity.Tag;
+import com.example.blog.domain.entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,4 +13,5 @@ public interface PostRepository extends JpaRepository<Post, UUID> {
     List<Post> findAllByStatusAndCategory(PostStatus status, Category category);
     List<Post> findAllByStatusAndTagsContaining(PostStatus status, Tag tag);
     List<Post> findAllByStatus(PostStatus status);
+    List<Post> findAllByAuthorAndStatus(User author, PostStatus status);
 }
